@@ -1,0 +1,248 @@
+export const sampleAccountSummary = {
+  report_type: 'search_terms',
+  period_days: 90,
+  advertiser_name: "pete's plumbing, leeds",
+  total_spend_90d: 847.32,
+  total_conversions_90d: 9,
+  total_clicks_90d: 612,
+  total_impressions_90d: 18420,
+  campaigns: [
+    { name: 'Plumbing - Leeds', spend: 612.4, clicks: 448, conversions: 7, impressions: 12100 },
+    { name: 'Emergency Callouts', spend: 142.8, clicks: 98, conversions: 2, impressions: 3800 },
+    { name: 'Boiler Installation', spend: 92.1, clicks: 66, conversions: 0, impressions: 2520 },
+  ],
+  device_breakdown: { desktop: 7, mobile: 2, tablet: 0 },
+  hour_breakdown: { '8': 2, '9': 3, '10': 2, '11': 2, '14': 0, '19': 0, '22': 0 },
+  day_of_week_breakdown: { Mon: 0, Tue: 3, Wed: 3, Thu: 3, Fri: 0, Sat: 0, Sun: 0 },
+  missing_fields: [],
+};
+
+export const sampleReport = {
+  waste: {
+    total_waste_estimate: 412,
+    waste_confidence: 'high',
+    top_waste_events: [
+      {
+        title: 'broad match "plumber near me" spent on leeds-wide queries',
+        amount_wasted: 184,
+        period: 'last 90 days',
+        explanation:
+          'your campaign targets leeds but the keyword "plumber near me" with broad match is matching searches across west yorkshire. 62% of the clicks came from outside your service area. none converted.',
+        fix: 'change match type to phrase or add negative keywords for neighbouring cities.',
+      },
+      {
+        title: 'mobile spend outpaces mobile conversion rate',
+        amount_wasted: 96,
+        period: 'last 90 days',
+        explanation:
+          'you spent 68% of budget on mobile and got 2 of 9 conversions there. desktop converted at roughly 3x the rate for half the spend. the split is backwards.',
+        fix: 'set mobile bid adjustment to -40% and redirect saved spend to desktop.',
+      },
+      {
+        title: '"boiler installation" campaign: 66 clicks, 0 conversions',
+        amount_wasted: 92,
+        period: 'last 90 days',
+        explanation:
+          "this campaign has run for 12 weeks with zero conversions. your site doesn't have a boiler installation landing page — people click the ad and bounce.",
+        fix: 'pause this campaign until you build the landing page.',
+      },
+      {
+        title: 'evening and weekend spend, no weekend conversions',
+        amount_wasted: 40,
+        period: 'last 90 days',
+        explanation:
+          'every conversion happened tuesday–thursday, 8–11am. you are bidding 24/7 and spending roughly £45 a month outside of working hours for zero return.',
+        fix: 'add a -60% bid adjustment for evenings and weekends.',
+      },
+    ],
+    one_sentence_verdict:
+      'about half of your spend is leaking out of the account on geography, device split, and schedule mismatches that are fixable in an afternoon.',
+  },
+  patterns: {
+    conversion_count_analysed: 9,
+    signal_confidence: 'medium',
+    patterns_found: [
+      {
+        pattern: 'desktop converts roughly 3x better than mobile.',
+        evidence: '7 of 9 conversions on desktop. 68% of spend on mobile.',
+        implication: 'your budget split is backwards for how this audience behaves.',
+        action: 'set mobile bid adjustment to -40% in the campaign device settings.',
+      },
+      {
+        pattern: 'weekday mornings (8–11am) drive every conversion.',
+        evidence: 'all 9 conversions happened tue–thu, 8am–11am.',
+        implication:
+          'you are paying for impressions outside that window that have almost zero probability of converting.',
+        action: 'add a -60% bid adjustment for evenings and weekends in ad schedule.',
+      },
+      {
+        pattern: 'the word "quote" is a conversion predictor.',
+        evidence: '5 of 9 conversions came from searches containing "quote".',
+        implication:
+          'your current rsa does not use the word "quote" in any headline. you are matching an intent but not speaking to it.',
+        action: 'add at least two headlines that use the word "quote".',
+      },
+      {
+        pattern: 'every conversion is within 6 miles of your postcode.',
+        evidence:
+          'of the 9 converters, all were in LS1–LS8. current location radius is 20 miles.',
+        implication:
+          'spending on 20-mile radius costs you roughly £60/month for zero additional converters.',
+        action: 'reduce location radius from 20 miles to 8 miles.',
+      },
+    ],
+    non_patterns: [
+      'there is no evidence that ad copy length (short vs long) affects conversion rate here.',
+      'seasonal variation is too small to draw any conclusion from 90 days.',
+    ],
+    one_sentence_verdict:
+      'you have a specific, tight-window audience and you are bidding like you do not.',
+  },
+  copy: {
+    variations: [
+      {
+        name: 'quote-led',
+        thesis: '5 of 9 conversions came from searches with "quote". lead the ad copy with that word.',
+        headlines: [
+          'get a plumbing quote today',
+          'free quote within 2 hours',
+          'leeds plumber, honest quotes',
+          'plumbing quote: no call-out fee',
+          'same-day quote, leeds area',
+          'quick plumbing quote',
+          'plumber quote, phone or form',
+          'fixed-price plumbing quote',
+          'quote you can trust',
+          'plumber leeds: quote in 2 hrs',
+          'ls1–ls8 plumbing quotes',
+          'no-surprise plumbing quote',
+          'fast, honest quote',
+          'independent leeds plumber',
+          'call for a quote',
+        ],
+        descriptions: [
+          'independent leeds plumber. no call-out fee. quote in 2 hours.',
+          'family-run, city-centre based. weekday mornings available now.',
+          'straight answers, fixed prices. quote by phone or form.',
+          'serving ls1–ls8 for twelve years. honest plumbing, no upsell.',
+        ],
+        expected_win_condition: 'price-aware searches that include "quote", "cost", "price".',
+      },
+      {
+        name: 'local-led',
+        thesis: 'every conversion was within 6 miles. lead with the postcode.',
+        headlines: [
+          'plumber in ls1–ls8',
+          'your local leeds plumber',
+          'city-centre leeds plumber',
+          '6-mile plumbing service',
+          'leeds plumber, 20 min away',
+          'plumbing for headingley, hyde park',
+          'chapel allerton plumber',
+          'independent leeds plumber',
+          'family-run since 2014',
+          'weekday mornings available',
+          'no call-out fee',
+          'quote in 2 hours',
+          'fixed-price plumbing',
+          'ls8 boiler repair',
+          'call your local plumber',
+        ],
+        descriptions: [
+          'twelve years in leeds. ls1–ls8 only. we know your pipes.',
+          'no call-out fee. quote in 2 hours. fixed prices before we start.',
+          'family business, not a franchise. your plumber, not a dispatcher.',
+          'weekday mornings available now. phone or online form.',
+        ],
+        expected_win_condition: 'searches that include a leeds neighbourhood or postcode.',
+      },
+      {
+        name: 'urgency-led',
+        thesis: 'mornings convert. speak to the "need this sorted today" mindset.',
+        headlines: [
+          'plumber in 2 hours',
+          'same-day plumbing leeds',
+          'emergency leeds plumber',
+          'response within 2 hours',
+          'leak? we can be there today',
+          'boiler down? call now',
+          'quick plumbing fix, leeds',
+          'morning slots available',
+          'ls1–ls8 same-day service',
+          'plumber on the way',
+          'fast leeds plumbing',
+          'quote in 2 hours',
+          'no call-out fee',
+          'independent plumber, leeds',
+          'call: 0113 xxx xxxx',
+        ],
+        descriptions: [
+          'leaking pipe? no heat? we are a 2-hour drive away, any ls postcode.',
+          'family-run leeds plumber. no call-out fee. fixed prices.',
+          'morning slots today. phone us or book online in two minutes.',
+          'twelve years serving ls1–ls8. we do not oversell.',
+        ],
+        expected_win_condition: 'high-intent searches with "emergency", "today", "now", "leak".',
+      },
+      {
+        name: 'price-anchored',
+        thesis: 'your ads do not mention any price. add a specific number.',
+        headlines: [
+          'plumbing from £85',
+          'fixed-price plumbing, leeds',
+          'no call-out fee',
+          'call-out: £0',
+          'quote in 2 hours, free',
+          'leeds plumber from £85',
+          'no-surprise pricing',
+          'honest plumbing, leeds',
+          'no hidden fees',
+          'quote you can trust',
+          'family-run, leeds',
+          'ls1–ls8 plumbing',
+          'independent plumber',
+          'weekday mornings free',
+          'call for your quote',
+        ],
+        descriptions: [
+          'fixed prices from £85. no call-out fee. quote in 2 hours.',
+          'family-run leeds plumber. twelve years in ls1–ls8. no upsell.',
+          'honest, itemised pricing before we start. no surprises.',
+          'weekday morning slots available now. phone or online form.',
+        ],
+        expected_win_condition: 'searches with "cost", "price", "how much".',
+      },
+      {
+        name: 'trust-led',
+        thesis: 'small local advertiser. lean on independence and longevity.',
+        headlines: [
+          'independent leeds plumber',
+          'family-run since 2014',
+          'your plumber, not a call centre',
+          '12 years in leeds',
+          'not a franchise',
+          'honest leeds plumber',
+          'no upsell, ever',
+          'one plumber, one price',
+          'local, not corporate',
+          'we know your postcode',
+          'weekday morning slots',
+          'quote in 2 hours',
+          'no call-out fee',
+          'ls1–ls8 plumbing',
+          'call the owner direct',
+        ],
+        descriptions: [
+          'one plumber, one price. family-run in leeds for twelve years.',
+          'we do not belong to a national chain. we live two streets from you.',
+          'no call-out fee. no commission-based upsell. honest plumbing.',
+          'weekday morning slots. phone us — you will get a person, not a menu.',
+        ],
+        expected_win_condition:
+          'searches that include "independent", "family", "local", "trusted".',
+      },
+    ],
+    one_sentence_verdict:
+      'your current ads say nothing a searcher cares about. these say exactly what your best customers are searching for.',
+  },
+};
